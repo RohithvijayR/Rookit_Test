@@ -1,0 +1,42 @@
+;
+; Ghost.inf
+;
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = System
+ClassGuid   = {4d36e97d-e325-11ce-bfc1-08002be10318}
+Provider    = %ManufacturerName%
+DriverVer   = 01/01/2025,1.0.0.0
+CatalogFile = Ghost.cat
+
+[DestinationDirs]
+DefaultDestDir = 12
+
+[SourceDisksNames]
+1 = %DiskName%,,,""
+
+[SourceDisksFiles]
+Ghost.sys = 1,,
+
+[DefaultInstall]
+OptionDesc = %ServiceDescription%
+CopyFiles = Ghost.DriverFiles
+
+[Ghost.DriverFiles]
+Ghost.sys
+
+[DefaultInstall.Services]
+AddService = Ghost,0,Ghost.Service
+
+[Ghost.Service]
+DisplayName    = %ServiceDescription%
+ServiceType    = 1               ; SERVICE_KERNEL_DRIVER
+StartType      = 3               ; SERVICE_DEMAND_START
+ErrorControl   = 1               ; SERVICE_ERROR_NORMAL
+ServiceBinary  = %12%\Ghost.sys
+
+[Strings]
+ManufacturerName = "ShadowPulseDev"
+DiskName         = "Ghost Driver Disk"
+ServiceDescription = "Ghost Kernel Driver"
